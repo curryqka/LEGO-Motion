@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+repository-code: "https://github.com/curryqka/LEGO-Motion"
+title: "LEGO-Motion"
+authors:
+  - family-names: Qian
+    given-names: Kangan
+preferred-citation:
+  type: conference-paper
+  title: "LEGO-Motion: Learning-Enhanced Grids with Occupancy Instance Modeling for Class-Agnostic Motion Prediction"
+  authors:
+    - {family-names: Qian, given-names: Kangan}
+    - {family-names: Miao, given-names: Jinyu}
+    - {family-names: Luo, given-names: Ziang}
+    - {family-names: Fu, given-names: Zheng}
+    - {family-names: Li, given-names: Jinchen}
+    - {family-names: Shi, given-names: Yining}
+    - {family-names: Wang, given-names: Yunlong}
+    - {family-names: Jiang, given-names: Kun}
+    - {family-names: Yang, given-names: Mengmeng}
+    - {family-names: Yang, given-names: Diange}
+  collection-title: "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  year: 2025
+  start: 14178
+  end: 14185
+  doi: "10.1109/IROS60139.2025.11246391"

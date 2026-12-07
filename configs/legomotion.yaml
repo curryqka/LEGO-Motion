@@ -1,0 +1,32 @@
+# LEGO-Motion on nuScenes.
+data:
+  train_root: ${LEGOMOTION_DATA}/train
+  val_root: ${LEGOMOTION_DATA}/val
+
+model:
+  dim: 64
+  n_queries: 256
+  bev_scale: 16
+
+optim:
+  lr: 0.0016
+  milestones: [10, 20, 30, 40]
+
+train:
+  epochs: 45
+  batch_size: 4
+  accum_steps: 1
+  workers: 4
+  seed: 0
+  val_interval: 5
+  val_batch_size: 2
+  cache_size: 2500
+
+loss:
+  use_bg_tc: false
+  use_fg_tc: false
+  use_sc: false
+  mask_weight: 0.1
+  lambda_switch_epoch: 20
+
+log_interval: 50
