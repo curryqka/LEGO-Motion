@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEGO-Motion (IROS 2025)</title>
+<meta name="description" content="LEGO-Motion: Learning-Enhanced Grids with Occupancy Instance Modeling for Class-Agnostic Motion Prediction (IROS 2025).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LEGO-Motion (IROS 2025)">
+<meta property="og:description" content="Learning-Enhanced Grids with Occupancy Instance Modeling for Class-Agnostic Motion Prediction.">
+<meta property="og:url" content="https://curryqka.github.io/LEGO-Motion/">
+<meta property="og:image" content="https://curryqka.github.io/LEGO-Motion/static/images/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='10' width='28' height='18' rx='3' fill='%23db2777'/%3E%3Crect x='7' y='5' width='7' height='7' rx='2' fill='%23db2777'/%3E%3Crect x='18' y='5' width='7' height='7' rx='2' fill='%23db2777'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #1c1f24;
+    --muted: #5b6472;
+    --line: #e6e8ec;
+    --paper: #ffffff;
+    --tint: #f6f7f9;
+    --accent: #db2777;
+    --night: #0b0f14;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* language */
+  html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none !important; }
+  .lang {
+    position: fixed; top: 14px; right: 16px; z-index: 10;
+    display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(6px);
+    font-size: 13px;
+  }
+  .lang button {
+    border: 0; background: transparent; padding: 6px 12px; cursor: pointer; color: var(--muted);
+    font: inherit;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  /* header */
+  header { padding: 72px 0 28px; text-align: center; }
+  .venue {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    color: var(--accent); border: 1px solid #f5c2d7; background: #fdf2f7;
+    padding: 3px 12px; border-radius: 999px;
+  }
+  h1 {
+    font-size: clamp(40px, 7vw, 64px); line-height: 1.05; margin: 18px 0 10px;
+    letter-spacing: -.02em; font-weight: 800;
+  }
+  h1 .dash { color: var(--accent); }
+  .subtitle { font-size: clamp(18px, 2.4vw, 22px); color: #2f3540; max-width: 760px; margin: 0 auto; line-height: 1.45; }
+  .authors { margin: 26px auto 6px; max-width: 820px; font-size: 16.5px; }
+  .authors span { white-space: nowrap; margin: 0 6px; }
+  .authors sup { color: var(--muted); font-size: 11px; margin-left: 1px; }
+  .affil { color: var(--muted); font-size: 14.5px; margin: 6px auto 0; max-width: 820px; }
+  .affil span { margin: 0 8px; white-space: nowrap; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 0; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px;
+    background: var(--ink); color: #fff; text-decoration: none; border-radius: 999px;
+    font-size: 15px; font-weight: 500; transition: transform .12s ease, background .12s ease;
+  }
+  .btn:hover { background: #000; transform: translateY(-1px); }
+  .btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+  /* media */
+  .stage {
+    background: var(--night); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 10px 40px -12px rgba(11,15,20,.45);
+  }
+  .stage img { display: block; width: 100%; height: auto; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: 14.5px; margin-top: 12px; text-align: center; line-height: 1.55; }
+  .teaser { margin: 44px auto 0; }
+
+  /* sections */
+  section { padding: 56px 0 8px; }
+  h2 {
+    font-size: 26px; margin: 0 0 18px; letter-spacing: -.01em; font-weight: 750;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2::before { content: ""; width: 6px; height: 26px; border-radius: 3px; background: var(--accent); }
+  .abstract p { margin: 0 0 14px; text-align: justify; hyphens: auto; }
+  .figure-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .figure-card img { display: block; width: 100%; height: auto; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } header { padding-top: 64px; } }
+  .stack > * + * { margin-top: 28px; }
+
+  pre {
+    background: var(--tint); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  .code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .copy {
+    border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 12px;
+    font: inherit; font-size: 13px; cursor: pointer; color: var(--muted);
+  }
+  .copy:hover { color: var(--ink); border-color: #cfd3da; }
+  .note { color: var(--muted); font-size: 15px; }
+
+  footer { margin: 64px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-set="en" aria-pressed="true">EN</button>
+  <button type="button" data-set="zh" aria-pressed="false">中文</button>
+</div>
+
+<header class="wrap">
+  <span class="venue">IROS 2025</span>
+  <h1>LEGO<span class="dash">-</span>Motion</h1>
+  <p class="subtitle">Learning-Enhanced Grids with Occupancy Instance Modeling for Class‑Agnostic Motion Prediction</p>
+
+  <div class="authors">
+    <span>Kangan Qian<sup>1,2</sup></span>
+    <span>Jinyu Miao<sup>1</sup></span>
+    <span>Ziang Luo<sup>1</sup></span>
+    <span>Zheng Fu<sup>1</sup></span>
+    <span>Jinchen Li<sup>1</sup></span>
+    <span>Yining Shi<sup>1</sup></span>
+    <span>Yunlong Wang<sup>3</sup></span>
+    <span>Kun Jiang<sup>1,*</sup></span>
+    <span>Mengmeng Yang<sup>1,*</sup></span>
+    <span>Diange Yang<sup>1,*</sup></span>
+  </div>
+  <div class="affil">
+    <span class="en"><sup>1</sup>School of Vehicle and Mobility, Tsinghua University</span>
+    <span class="zh"><sup>1</sup>清华大学车辆与运载学院</span>
+    <span><sup>2</sup>AI2Robotics</span>
+    <span class="en"><sup>3</sup>NIO</span>
+    <span class="zh"><sup>3</sup>蔚来</span>
+    <span class="en"><sup>*</sup>Corresponding authors</span>
+    <span class="zh"><sup>*</sup>通讯作者</span>
+  </div>
+
+  <nav class="links">
+    <a class="btn" href="https://ieeexplore.ieee.org/document/11246391">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6zm0-6.8h4v1.6H8V8.6z"/></svg>
+      <span class="en">Paper</span><span class="zh">论文</span>
+    </a>
+    <a class="btn" href="https://arxiv.org/abs/2503.07367">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4V4zm0 5h10v2H4V9zm0 5h16v2H4v-2zm0 5h10v2H4v-2z"/></svg>
+      arXiv
+    </a>
+    <a class="btn" href="https://github.com/curryqka/LEGO-Motion">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+      <span class="en">Code</span><span class="zh">代码</span>
+    </a>
+    <a class="btn" href="https://modelscope.cn/models/curryqka/LEGO-Motion">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.7 8 12 11.7 5.3 8 12 4.3zM5 9.7l6 3.3v6.6l-6-3.3V9.7zm8 9.9V13l6-3.3v6.6l-6 3.3z"/></svg>
+      <span class="en">Weights</span><span class="zh">模型权重</span>
+    </a>
+    <a class="btn" href="#bibtex">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+      BibTeX
+    </a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <figure class="teaser">
+    <div class="stage">
+      <img src="static/images/demo.gif" width="960" height="525"
+           alt="Bird's-eye-view motion prediction on nuScenes test scenes: ground truth on the left, LEGO-Motion on the right">
+    </div>
+    <figcaption>
+      <span class="en">Motion prediction on nuScenes test scenes with the released weights. Left: ground truth; right: LEGO-Motion.
+      Colors show the class of each grid cell; streaks show where each cell moves over the next 1&nbsp;s.</span>
+      <span class="zh">使用发布的权重在 nuScenes 测试场景上的运动预测。左：真值；右：LEGO-Motion。颜色表示每个栅格的类别，拖尾表示该栅格未来 1 秒的运动轨迹。</span>
+    </figcaption>
+  </figure>
+
+  <section class="abstract" id="abstract">
+    <h2><span class="en">Abstract</span><span class="zh">摘要</span></h2>
+    <div class="en">
+      <p>Accurate spatial and motion understanding is critical for autonomous driving systems. While object-level perception models excel in structured environments, they struggle with open-set categories and often lack precise geometric representation. Occupancy-based, class-agnostic methods offer better scene expressiveness but typically ignore inter-agent interactions and fail to ensure physical consistency in motion predictions, limiting their reliability in complex traffic scenarios.</p>
+      <p>In this paper, we propose LEGO-Motion, a novel class-agnostic motion prediction framework that bridges the gap between instance-level reasoning and occupancy-based modeling. Unlike conventional grid-based methods that treat each cell independently, LEGO-Motion introduces two key components: (1) the Interaction-Augmented Instance Encoder (IaIE), which models interactions among dynamic agents via cross-attention, and (2) the Instance-Enhanced BEV Encoder (IeBE), which improves motion consistency across instances through multi-stage feature fusion. These components enable our model to learn semantically coherent and physically plausible motion fields.</p>
+      <p>Extensive experiments on the nuScenes dataset show that LEGO-Motion achieves a around 6% improvement in motion prediction accuracy over the previous state-of-the-art, while maintaining real-time inference at 21ms. Moreover, our method demonstrates strong generalization on a proprietary FMCW LiDAR benchmark. These results validate LEGO-Motion's effectiveness in capturing both global scene structure and fine-grained motion dynamics, making it a promising foundation for next-generation perception systems.</p>
+    </div>
+    <div class="zh">
+      <p>准确的空间与运动理解对自动驾驶系统至关重要。目标级感知模型在结构化环境中表现出色，但难以应对开放集类别，且往往缺乏精确的几何表示。基于占据栅格的类别无关方法具有更强的场景表达能力，但通常忽略智能体之间的交互，也难以保证运动预测的物理一致性，限制了其在复杂交通场景中的可靠性。</p>
+      <p>本文提出 LEGO-Motion，一种新的类别无关运动预测框架，在实例级推理与基于占据栅格的建模之间架起桥梁。与将每个栅格独立处理的传统栅格方法不同，LEGO-Motion 引入两个关键组件：(1) 交互增强实例编码器（IaIE），通过交叉注意力建模动态智能体之间的交互；(2) 实例增强 BEV 编码器（IeBE），通过多阶段特征融合提升实例间的运动一致性。这些组件使模型能够学习语义连贯、物理合理的运动场。</p>
+      <p>在 nuScenes 数据集上的大量实验表明，LEGO-Motion 的运动预测精度比此前最优方法提升约 6%，同时保持 21 ms 的实时推理速度。此外，该方法在自有 FMCW 激光雷达数据集上也表现出良好的泛化能力。这些结果验证了 LEGO-Motion 在刻画全局场景结构与细粒度运动动态方面的有效性，使其有望成为下一代感知系统的基础。</p>
+    </div>
+  </section>
+
+  <section id="overview">
+    <h2><span class="en">Overview</span><span class="zh">方法概览</span></h2>
+    <div class="stack">
+      <figure>
+        <div class="figure-card"><img src="static/images/overview.png" width="1600" height="802" loading="lazy"
+             alt="Comparison between a conventional encoder-decoder motion prediction pipeline and LEGO-Motion"></div>
+        <figcaption>
+          <span class="en">Top: previous frameworks decode motion fields directly from BEV features. Bottom: LEGO-Motion adds instance-level modeling (IaIE) and feeds instance features back into the BEV grid (IeBE).</span>
+          <span class="zh">上：以往框架直接从 BEV 特征解码运动场。下：LEGO-Motion 引入实例级建模（IaIE），并将实例特征回馈到 BEV 栅格（IeBE）。</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="figure-card"><img src="static/images/framework.png" width="1800" height="1015" loading="lazy"
+             alt="Architecture of LEGO-Motion with the IaIE and IeBE modules and task-specific heads"></div>
+        <figcaption>
+          <span class="en">Architecture of LEGO-Motion.</span>
+          <span class="zh">LEGO-Motion 网络结构。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2><span class="en">Qualitative results</span><span class="zh">可视化结果</span></h2>
+    <div class="stack">
+      <div class="grid2">
+        <figure><div class="stage"><img src="static/images/scene_a.gif" width="960" height="525" loading="lazy"
+             alt="Ground truth and predicted motion in a scene with pedestrians and vehicles"></div></figure>
+        <figure><div class="stage"><img src="static/images/scene_b.gif" width="960" height="525" loading="lazy"
+             alt="Ground truth and predicted motion on a busy road"></div></figure>
+      </div>
+      <figure>
+        <div class="figure-card"><img src="static/images/qualitative.png" width="2000" height="550" loading="lazy"
+             alt="Qualitative results from the paper for four traffic scenarios"></div>
+        <figcaption>
+          <span class="en">Four traffic scenarios from the paper: (a) object-level ground truth in BEV, (b) grid-level ground truth, (c) LEGO-Motion prediction.</span>
+          <span class="zh">论文中的四个交通场景：(a) BEV 下的目标级真值，(b) 栅格级真值，(c) LEGO-Motion 预测结果。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="code">
+    <h2><span class="en">Code and weights</span><span class="zh">代码与权重</span></h2>
+    <p class="note">
+      <span class="en">Installation, data preparation, evaluation and training are described in the <a href="https://github.com/curryqka/LEGO-Motion">GitHub repository</a>. The weights are on the <a href="https://github.com/curryqka/LEGO-Motion/releases/tag/v1.0.0">GitHub release</a> and <a href="https://modelscope.cn/models/curryqka/LEGO-Motion">ModelScope</a>.</span>
+      <span class="zh">安装、数据准备、评测与训练见 <a href="https://github.com/curryqka/LEGO-Motion">GitHub 仓库</a>。模型权重可从 <a href="https://github.com/curryqka/LEGO-Motion/releases/tag/v1.0.0">GitHub Release</a> 或 <a href="https://modelscope.cn/models/curryqka/LEGO-Motion">ModelScope</a> 下载。</span>
+    </p>
+<pre>git clone https://github.com/curryqka/LEGO-Motion.git && cd LEGO-Motion && pip install -e .
+wget -P checkpoints https://github.com/curryqka/LEGO-Motion/releases/download/v1.0.0/legomotion_nuscenes.pth
+python tools/eval.py --ckpt checkpoints/legomotion_nuscenes.pth --data-root $LEGOMOTION_DATA/test --split test</pre>
+  </section>
+
+  <section id="bibtex">
+    <div class="code-head">
+      <h2 style="margin:0">BibTeX</h2>
+      <button type="button" class="copy" data-copy="bib"><span class="en">Copy</span><span class="zh">复制</span></button>
+    </div>
+<pre id="bib">@inproceedings{qian2025legomotion,
+  author    = {Qian, Kangan and Miao, Jinyu and Luo, Ziang and Fu, Zheng and Li, Jinchen and Shi, Yining and Wang, Yunlong and Jiang, Kun and Yang, Mengmeng and Yang, Diange},
+  title     = {LEGO-Motion: Learning-Enhanced Grids with Occupancy Instance Modeling for Class-Agnostic Motion Prediction},
+  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2025},
+  pages     = {14178-14185},
+  doi       = {10.1109/IROS60139.2025.11246391}
+}</pre>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="en">Released weights were trained on nuScenes and follow the <a href="https://www.nuscenes.org/terms-of-use">nuScenes terms of use</a>.</span>
+  <span class="zh">发布的权重基于 nuScenes 训练，使用时须遵守 <a href="https://www.nuscenes.org/terms-of-use">nuScenes 使用条款</a>。</span>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l));
+      });
+      try { localStorage.setItem('lego-lang', l); } catch (e) {}
+    }
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('lego-lang'); } catch (e) {}
+    var guess = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+    setLang(q === 'zh' || q === 'en' ? q : (saved || guess));
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = document.getElementById(b.getAttribute('data-copy')).textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          var spans = b.querySelectorAll('span');
+          var old = [spans[0].textContent, spans[1].textContent];
+          spans[0].textContent = 'Copied'; spans[1].textContent = '已复制';
+          setTimeout(function () { spans[0].textContent = old[0]; spans[1].textContent = old[1]; }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

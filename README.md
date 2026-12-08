@@ -4,9 +4,19 @@
 
 Official code for **LEGO-Motion: Learning-Enhanced Grids with Occupancy Instance Modeling for Class-Agnostic Motion Prediction** (IROS 2025).
 
+[[Project page]](https://curryqka.github.io/LEGO-Motion/)
 [[Paper (IEEE Xplore)]](https://ieeexplore.ieee.org/document/11246391)
 [[arXiv]](https://arxiv.org/abs/2503.07367)
 [[Weights (ModelScope)]](https://modelscope.cn/models/curryqka/LEGO-Motion)
+
+<p align="center">
+  <img src="docs/static/images/demo.gif" width="90%" alt="Motion prediction on nuScenes test scenes: ground truth (left) and LEGO-Motion (right)">
+</p>
+<p align="center"><sub>nuScenes test scenes with the released weights. Left: ground truth; right: LEGO-Motion. Streaks show motion over the next 1 s.</sub></p>
+
+<p align="center">
+  <img src="docs/static/images/overview.png" width="80%" alt="Overview of LEGO-Motion">
+</p>
 
 ## Installation
 

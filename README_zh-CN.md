@@ -4,9 +4,19 @@
 
 **LEGO-Motion: Learning-Enhanced Grids with Occupancy Instance Modeling for Class-Agnostic Motion Prediction**（IROS 2025）官方代码。
 
+[[项目主页]](https://curryqka.github.io/LEGO-Motion/?lang=zh)
 [[论文 (IEEE Xplore)]](https://ieeexplore.ieee.org/document/11246391)
 [[arXiv]](https://arxiv.org/abs/2503.07367)
 [[模型权重 (ModelScope)]](https://modelscope.cn/models/curryqka/LEGO-Motion)
+
+<p align="center">
+  <img src="docs/static/images/demo.gif" width="90%" alt="nuScenes 测试场景上的运动预测：左为真值，右为 LEGO-Motion">
+</p>
+<p align="center"><sub>使用发布的权重在 nuScenes 测试场景上的结果。左：真值；右：LEGO-Motion。拖尾表示未来 1 秒的运动。</sub></p>
+
+<p align="center">
+  <img src="docs/static/images/overview.png" width="80%" alt="LEGO-Motion 方法概览">
+</p>
 
 ## 安装
 
