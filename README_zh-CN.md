@@ -6,6 +6,7 @@
 
 [[论文 (IEEE Xplore)]](https://ieeexplore.ieee.org/document/11246391)
 [[arXiv]](https://arxiv.org/abs/2503.07367)
+[[模型权重 (ModelScope)]](https://modelscope.cn/models/curryqka/LEGO-Motion)
 
 ## 安装
 
@@ -34,6 +35,7 @@ python tools/flatten_eval_data.py $LEGOMOTION_DATA/test
 
 ```bash
 wget -P checkpoints https://github.com/curryqka/LEGO-Motion/releases/download/v1.0.0/legomotion_nuscenes.pth
+# 或从 ModelScope 下载：modelscope download --model curryqka/LEGO-Motion legomotion_nuscenes.pth --local_dir checkpoints
 python tools/eval.py --ckpt checkpoints/legomotion_nuscenes.pth \
     --data-root $LEGOMOTION_DATA/test --split test --out-dir results/test
 ```
