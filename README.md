@@ -1,5 +1,7 @@
 # LEGO-Motion
 
+**English** | [简体中文](README_zh-CN.md)
+
 Official code for **LEGO-Motion: Learning-Enhanced Grids with Occupancy Instance Modeling for Class-Agnostic Motion Prediction** (IROS 2025).
 
 [[Paper (IEEE Xplore)]](https://ieeexplore.ieee.org/document/11246391)
