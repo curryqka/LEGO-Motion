@@ -18,6 +18,21 @@ Official code for **LEGO-Motion: Learning-Enhanced Grids with Occupancy Instance
   <img src="docs/static/images/overview.png" width="80%" alt="Overview of LEGO-Motion">
 </p>
 
+## Results
+
+Motion prediction on the nuScenes test set: L2 error (m) of the displacement 1 s into the future (lower is better; bold = better than the same backbone without LEGO-Motion).
+
+| Method | Backbone | Static mean | Speed ≤ 5 m/s mean | Speed ≤ 5 m/s median | Speed > 5 m/s mean | Speed > 5 m/s median |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: |
+| MotionNet | STPN | 0.0239 | 0.2467 | 0.0961 | 1.0109 | 0.6994 |
+| **LEGO-Motion** | STPN | **0.0228** | **0.2294** | **0.0946** | **0.9373** | **0.6242** |
+| ST-Transformer | STT | 0.0214 | 0.2426 | 0.0957 | 1.0504 | 0.7247 |
+| **LEGO-Motion** | STT | **0.0207** | **0.2311** | 0.0964 | **0.9887** | **0.6744** |
+| STI | STI | 0.0244 | 0.2375 | 0.0950 | 0.9078 | 0.6262 |
+| **LEGO-Motion** | STI | **0.0235** | **0.2268** | **0.0928** | **0.8614** | **0.5329** |
+
+With the STPN backbone, LEGO-Motion has 8.1M parameters, runs in 21 ms on one RTX 3090 and reaches 95.6% OA / 73.4% MCA on cell classification. More tables are on the [project page](https://curryqka.github.io/LEGO-Motion/#results).
+
 ## Installation
 
 ```bash

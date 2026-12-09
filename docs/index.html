@@ -114,6 +114,31 @@
   .copy:hover { color: var(--ink); border-color: #cfd3da; }
   .note { color: var(--muted); font-size: 15px; }
 
+  /* result tables */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+  .tab {
+    border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px;
+    padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .tab:hover { color: var(--ink); border-color: #cfd3da; }
+  .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .panel[hidden] { display: none; }
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .tbl + .tbl { margin-top: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 12px; text-align: center; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: var(--tint); color: #3a414d; font-weight: 600; border-bottom: 1px solid var(--line); }
+  thead tr.sub th { font-weight: 500; font-size: 12.5px; color: var(--muted); padding-top: 0; }
+  tbody tr + tr td { border-top: 1px solid #f0f1f4; }
+  tbody tr.sep td { border-top: 1px solid #d9dce2; }
+  tr.ours td { background: #fdf2f7; font-weight: 600; }
+  tr.ours td:first-child { color: var(--accent); }
+  tr.extra td { color: #9aa1ab; }
+  .gain { color: #2563eb; font-weight: 600; font-size: 12.5px; margin-left: 4px; }
+  .tnote { color: var(--muted); font-size: 13.5px; margin: 10px 2px 0; line-height: 1.55; }
+  .tcap { font-weight: 600; font-size: 15px; margin: 0 0 8px; }
+
   footer { margin: 64px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; text-align: center; }
   footer a { color: var(--muted); }
 </style>
@@ -226,6 +251,144 @@
   </section>
 
   <section id="results">
+    <h2><span class="en">Results</span><span class="zh">实验结果</span></h2>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="p-motion" id="t-motion"><span class="en">Motion prediction</span><span class="zh">运动预测</span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-cls" id="t-cls"><span class="en">Cell classification</span><span class="zh">栅格分类</span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-eff" id="t-eff"><span class="en">Efficiency &amp; stability</span><span class="zh">效率与稳定性</span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-abl" id="t-abl"><span class="en">Ablation</span><span class="zh">消融实验</span></button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-fmcw" id="t-fmcw"><span class="en">FMCW LiDAR</span><span class="zh">FMCW 激光雷达</span></button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-motion" aria-labelledby="t-motion">
+      <div class="tbl"><table>
+        <thead>
+          <tr><th rowspan="2"><span class="en">Method</span><span class="zh">方法</span></th><th rowspan="2"><span class="en">Backbone</span><span class="zh">骨干网络</span></th>
+              <th colspan="2"><span class="en">Static</span><span class="zh">静止</span></th><th colspan="2"><span class="en">Speed ≤ 5 m/s</span><span class="zh">速度 ≤ 5 m/s</span></th><th colspan="2"><span class="en">Speed &gt; 5 m/s</span><span class="zh">速度 &gt; 5 m/s</span></th></tr>
+          <tr class="sub"><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Static model</td><td><span class="en">Rules</span><span class="zh">规则</span></td><td>0</td><td>0</td><td>0.6111</td><td>0.0971</td><td>8.6517</td><td>8.1412</td></tr>
+          <tr><td>FlowNet3D</td><td>PointNet</td><td>0.0410</td><td>0</td><td>0.8183</td><td>0.1782</td><td>8.5261</td><td>8.0230</td></tr>
+          <tr><td>HPLFlowNet</td><td>BCL</td><td>0.0041</td><td>0.0002</td><td>0.4458</td><td>0.0960</td><td>4.3206</td><td>2.4881</td></tr>
+          <tr><td>PointRCNN</td><td>PointNet</td><td>0.0204</td><td>0</td><td>0.5514</td><td>0.1627</td><td>3.9888</td><td>1.6252</td></tr>
+          <tr><td>LSTM-EM</td><td>LSTM</td><td>0.0358</td><td>0</td><td>0.3551</td><td>0.1044</td><td>1.5885</td><td>1.0003</td></tr>
+          <tr class="sep"><td>PillarMotion (L&amp;I)</td><td>Pillar</td><td>0.0245</td><td>0</td><td>0.2286</td><td>0.0930</td><td>0.7784</td><td>0.4685</td></tr>
+          <tr class="sep"><td>MotionNet</td><td>STPN</td><td>0.0239</td><td>0</td><td>0.2467</td><td>0.0961</td><td>1.0109</td><td>0.6994</td></tr>
+          <tr class="extra"><td>MotionNet †</td><td>STPN</td><td>0.0201</td><td>0</td><td>0.2292</td><td>0.0952</td><td>0.9454</td><td>0.6180</td></tr>
+          <tr class="extra"><td>MotionNet ‡</td><td>STPN</td><td>0.0271</td><td>0</td><td>0.2267</td><td>0.0945</td><td>0.8427</td><td>0.5173</td></tr>
+          <tr class="ours"><td>LEGO-Motion</td><td>STPN</td><td>0.0228<span class="gain">↓4.62%</span></td><td>0</td><td>0.2294<span class="gain">↓7.01%</span></td><td>0.0946</td><td>0.9373<span class="gain">↓7.28%</span></td><td>0.6242</td></tr>
+          <tr class="sep"><td>ST-Transformer</td><td>STT</td><td>0.0214</td><td>0</td><td>0.2426</td><td>0.0957</td><td>1.0504</td><td>0.7247</td></tr>
+          <tr class="ours"><td>LEGO-Motion</td><td>STT</td><td>0.0207<span class="gain">↓3.27%</span></td><td>0</td><td>0.2311<span class="gain">↓4.74%</span></td><td>0.0964</td><td>0.9887<span class="gain">↓5.87%</span></td><td>0.6744</td></tr>
+          <tr class="sep"><td>STI</td><td>STI</td><td>0.0244</td><td>0</td><td>0.2375</td><td>0.0950</td><td>0.9078</td><td>0.6262</td></tr>
+          <tr class="extra"><td>BE-STI †</td><td>STI</td><td>0.0220</td><td>0</td><td>0.2115</td><td>0.0929</td><td>0.7511</td><td>0.5413</td></tr>
+          <tr class="ours"><td>LEGO-Motion</td><td>STI</td><td>0.0235<span class="gain">↓3.69%</span></td><td>0</td><td>0.2268<span class="gain">↓4.51%</span></td><td>0.0928</td><td>0.8614<span class="gain">↓5.11%</span></td><td>0.5329</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">
+        <span class="en">L2 error (m) of the predicted displacement 1&nbsp;s into the future on the nuScenes test set; lower is better. Percentages compare with the same backbone without LEGO-Motion. Gray rows use extra training strategies (†&nbsp;MGDA, ‡&nbsp;data augmentation). PillarMotion is the only method trained with both camera and LiDAR.</span>
+        <span class="zh">nuScenes 测试集上未来 1 秒位移的 L2 误差（米），越低越好。百分比为相对同一骨干网络（不加 LEGO-Motion）的降幅。灰色行使用了额外训练策略（† MGDA，‡ 数据增强）。PillarMotion 是唯一同时使用相机和激光雷达训练的方法。</span>
+      </p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-cls" aria-labelledby="t-cls" hidden>
+      <div class="tbl"><table>
+        <thead>
+          <tr><th><span class="en">Method</span><span class="zh">方法</span></th><th><span class="en">Background</span><span class="zh">背景</span></th><th><span class="en">Vehicle</span><span class="zh">车辆</span></th><th><span class="en">Pedestrian</span><span class="zh">行人</span></th><th><span class="en">Bike</span><span class="zh">自行车</span></th><th><span class="en">Others</span><span class="zh">其他</span></th><th>MCA</th><th>OA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PointRCNN</td><td>98.4</td><td>78.7</td><td>44.1</td><td>11.9</td><td>44.0</td><td>55.4</td><td>96.0</td></tr>
+          <tr><td>LSTM-ED</td><td>93.8</td><td>91.0</td><td>73.4</td><td>17.9</td><td>71.7</td><td>69.6</td><td>92.8</td></tr>
+          <tr class="sep"><td>MotionNet</td><td>97.6</td><td>90.7</td><td>77.2</td><td>25.8</td><td>65.1</td><td>71.3</td><td>96.3</td></tr>
+          <tr class="extra"><td>MotionNet †</td><td>97.0</td><td>90.7</td><td>77.7</td><td>19.7</td><td>66.3</td><td>70.3</td><td>95.8</td></tr>
+          <tr><td>BE-STI</td><td>97.3</td><td>91.1</td><td>78.6</td><td>24.5</td><td>66.5</td><td>71.6</td><td>96.0</td></tr>
+          <tr class="extra"><td>BE-STI †</td><td>94.6</td><td>92.5</td><td>82.9</td><td>25.9</td><td>77.3</td><td>74.7</td><td>93.8</td></tr>
+          <tr><td>ST-Transformer</td><td>96.7</td><td>90.5</td><td>79.0</td><td>21.1</td><td>67.6</td><td>71.0</td><td>95.5</td></tr>
+          <tr class="ours"><td>LEGO-Motion</td><td>96.4</td><td>90.6</td><td>81.5</td><td>23.3</td><td>75.2</td><td>73.4</td><td>95.6</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">
+        <span class="en">Classification accuracy (%) of non-empty grid cells on nuScenes; higher is better. MCA: mean category accuracy; OA: overall accuracy. LEGO-Motion uses the STPN backbone. † MGDA.</span>
+        <span class="zh">nuScenes 上非空栅格的分类准确率（%），越高越好。MCA：各类别平均准确率；OA：总体准确率。LEGO-Motion 使用 STPN 骨干网络。† MGDA。</span>
+      </p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-eff" aria-labelledby="t-eff" hidden>
+      <div class="tbl"><table>
+        <thead>
+          <tr><th><span class="en">Method</span><span class="zh">方法</span></th><th><span class="en">Backbone</span><span class="zh">骨干网络</span></th><th><span class="en">Parameters</span><span class="zh">参数量</span></th><th><span class="en">Inference time</span><span class="zh">推理时间</span></th><th><span class="en">Motion stability</span><span class="zh">运动稳定性</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MotionNet</td><td>STPN</td><td>7.9M</td><td>19 ms</td><td>0.0267</td></tr>
+          <tr class="ours"><td>LEGO-Motion</td><td>STPN</td><td>8.1M</td><td>21 ms</td><td>0.0098</td></tr>
+          <tr class="sep"><td>ST-Transformer</td><td>STT</td><td>8.8M</td><td>26 ms</td><td>0.0231</td></tr>
+          <tr class="ours"><td>LEGO-Motion</td><td>STT</td><td>9.0M</td><td>29 ms</td><td>0.0136</td></tr>
+          <tr class="sep"><td>STI</td><td>STI</td><td>9.2M</td><td>45 ms</td><td>0.0108</td></tr>
+          <tr class="ours"><td>LEGO-Motion</td><td>STI</td><td>9.3M</td><td>52 ms</td><td>0.0087</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">
+        <span class="en">Inference time on one RTX 3090 GPU. Motion stability follows PriorMotion; lower is better.</span>
+        <span class="zh">推理时间在单张 RTX 3090 上测得。运动稳定性指标沿用 PriorMotion 的定义，越低越好。</span>
+      </p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-abl" aria-labelledby="t-abl" hidden>
+      <p class="tcap"><span class="en">Modules</span><span class="zh">模块</span></p>
+      <div class="tbl"><table>
+        <thead>
+          <tr><th rowspan="2"></th><th rowspan="2">IaIE</th><th rowspan="2"><span class="en">Early fusion</span><span class="zh">早期融合</span></th><th rowspan="2"><span class="en">Late fusion</span><span class="zh">后期融合</span></th>
+              <th colspan="2"><span class="en">Static</span><span class="zh">静止</span></th><th colspan="2"><span class="en">Speed ≤ 5 m/s</span><span class="zh">速度 ≤ 5 m/s</span></th><th colspan="2"><span class="en">Speed &gt; 5 m/s</span><span class="zh">速度 &gt; 5 m/s</span></th><th rowspan="2"><span class="en">Stability</span><span class="zh">稳定性</span></th></tr>
+          <tr class="sub"><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MotionNet</td><td>–</td><td>–</td><td>–</td><td>0.0239</td><td>0</td><td>0.2467</td><td>0.0961</td><td>1.0109</td><td>0.6994</td><td>0.0267</td></tr>
+          <tr><td>(a)</td><td>✓</td><td>–</td><td>–</td><td>0.0242</td><td>0</td><td>0.2417</td><td>0.0960</td><td>0.9881</td><td>0.7032</td><td>0.0192</td></tr>
+          <tr><td>(b)</td><td>–</td><td>✓</td><td>–</td><td>0.0251</td><td>0</td><td>0.2647</td><td>0.0977</td><td>1.0542</td><td>0.7674</td><td>0.0294</td></tr>
+          <tr><td>(c)</td><td>✓</td><td>✓</td><td>–</td><td>0.0220</td><td>0</td><td>0.2391</td><td>0.0949</td><td>0.9611</td><td>0.6502</td><td>0.0107</td></tr>
+          <tr class="ours"><td>(d) LEGO-Motion</td><td>✓</td><td>✓</td><td>✓</td><td>0.0228</td><td>0</td><td>0.2294</td><td>0.0946</td><td>0.9373</td><td>0.6242</td><td>0.0098</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">
+        <span class="en">STPN backbone on nuScenes, without MGDA. Stability: variance of predicted speed; lower is better.</span>
+        <span class="zh">nuScenes 上使用 STPN 骨干网络，不使用 MGDA。稳定性：预测速度的方差，越低越好。</span>
+      </p>
+      <p class="tcap" style="margin-top:22px"><span class="en">Fusion of instance masks and BEV features</span><span class="zh">实例掩码与 BEV 特征的融合方式</span></p>
+      <div class="tbl"><table>
+        <thead>
+          <tr><th rowspan="2"><span class="en">Fusion</span><span class="zh">融合方式</span></th><th colspan="2"><span class="en">Static</span><span class="zh">静止</span></th><th colspan="2"><span class="en">Speed ≤ 5 m/s</span><span class="zh">速度 ≤ 5 m/s</span></th><th colspan="2"><span class="en">Speed &gt; 5 m/s</span><span class="zh">速度 &gt; 5 m/s</span></th></tr>
+          <tr class="sub"><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="en">Base (MotionNet)</span><span class="zh">基线（MotionNet）</span></td><td>0.0239</td><td>0</td><td>0.2467</td><td>0.0961</td><td>1.0109</td><td>0.6994</td></tr>
+          <tr><td><span class="en">Concatenation</span><span class="zh">拼接</span></td><td>0.0264</td><td>0</td><td>0.2724</td><td>0.1138</td><td>1.1634</td><td>0.7516</td></tr>
+          <tr><td><span class="en">Addition</span><span class="zh">相加</span></td><td>0.0249</td><td>0</td><td>0.2341</td><td>0.0932</td><td>1.0059</td><td>0.6350</td></tr>
+          <tr><td><span class="en">Weighted sum</span><span class="zh">加权求和</span></td><td>0.0233</td><td>0</td><td>0.2412</td><td>0.1052</td><td>0.9916</td><td>0.6949</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-fmcw" aria-labelledby="t-fmcw" hidden>
+      <div class="tbl"><table>
+        <thead>
+          <tr><th rowspan="2"><span class="en">Method</span><span class="zh">方法</span></th><th colspan="2"><span class="en">Static</span><span class="zh">静止</span></th><th colspan="2"><span class="en">Speed ≤ 5 m/s</span><span class="zh">速度 ≤ 5 m/s</span></th><th colspan="2"><span class="en">Speed &gt; 5 m/s</span><span class="zh">速度 &gt; 5 m/s</span></th></tr>
+          <tr class="sub"><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th><th><span class="en">Mean</span><span class="zh">均值</span></th><th><span class="en">Median</span><span class="zh">中位数</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MotionNet</td><td>0.0402</td><td>0</td><td>0.5666</td><td>0.2826</td><td>1.6428</td><td>0.5368</td></tr>
+          <tr><td>BE-STI</td><td>0.0538</td><td>0</td><td>0.5153</td><td>0.3880</td><td>1.3689</td><td>0.5799</td></tr>
+          <tr><td>ST-Transformer</td><td>0.0398</td><td>0</td><td>0.5580</td><td>0.2932</td><td>1.5798</td><td>0.5249</td></tr>
+          <tr class="ours"><td>LEGO-Motion</td><td>0.0384</td><td>0</td><td>0.5327</td><td>0.3241</td><td>1.4653</td><td>0.5211</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">
+        <span class="en">L2 error (m) at 1&nbsp;s on a proprietary benchmark collected with a 128° forward-facing FMCW LiDAR.</span>
+        <span class="zh">在自有 FMCW 激光雷达数据集（128° 前向视场）上未来 1 秒的 L2 误差（米）。</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="qualitative">
     <h2><span class="en">Qualitative results</span><span class="zh">可视化结果</span></h2>
     <div class="stack">
       <div class="grid2">
@@ -295,6 +458,23 @@ python tools/eval.py --ckpt checkpoints/legomotion_nuscenes.pth --data-root $LEG
     setLang(q === 'zh' || q === 'en' ? q : (saved || guess));
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+    });
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    function selectTab(t) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener('click', function () { selectTab(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { var n = tabs[(i + k + tabs.length) % tabs.length]; selectTab(n); n.focus(); }
+      });
     });
     document.querySelectorAll('[data-copy]').forEach(function (b) {
       b.addEventListener('click', function () {
